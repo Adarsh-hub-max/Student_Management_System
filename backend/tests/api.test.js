@@ -16,6 +16,8 @@ const { default: app } = await import('../src/app.js');
 const client = request.agent(app);
 let courseId;
 let studentId;
+let adminEmail;
+let adminName;
 
 before(async () => {
   await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
@@ -26,7 +28,7 @@ after(async () => {
   await mongo.stop();
 });
 
-test('protects data APIs and allows admin registration only with the registration key', async () => {
+test('allows only one first admin registration and reports setup status', async () => {
   const unauthorized = await request(app).get('/api/students');
   assert.equal(unauthorized.status, 401);
 
@@ -39,41 +41,46 @@ test('protects data APIs and allows admin registration only with the registratio
     .send({ name: 'Admin', email: 'admin@example.edu', password: 'a-long-test-password' });
   assert.equal(wrongKey.status, 403);
 
-  const registration = await client.post('/api/auth/register')
-    .set('x-admin-setup-key', process.env.ADMIN_SETUP_KEY)
-    .send({ name: 'Campus Admin', email: 'admin@example.edu', password: 'a-long-test-password' });
-  assert.equal(registration.status, 201);
-  assert.equal(registration.body.data.user.email, 'admin@example.edu');
-  assert.equal(JSON.stringify(registration.body).includes('a-long-test-password'), false);
+  const registrations = await Promise.all([
+    request(app).post('/api/auth/register')
+      .set('x-admin-setup-key', process.env.ADMIN_SETUP_KEY)
+      .send({ name: 'Campus Admin', email: 'admin@example.edu', password: 'a-long-test-password' }),
+    request(app).post('/api/auth/register')
+      .set('x-admin-setup-key', process.env.ADMIN_SETUP_KEY)
+      .send({ name: 'Concurrent Admin', email: 'concurrent@example.edu', password: 'a-long-test-password' })
+  ]);
+  const successfulRegistrations = registrations.filter((response) => response.status === 201);
+  const rejectedRegistrations = registrations.filter((response) => [403, 409].includes(response.status));
+  assert.equal(successfulRegistrations.length, 1);
+  assert.equal(rejectedRegistrations.length, 1);
 
-  const availableSetupStatus = await request(app).get('/api/auth/setup-status');
-  assert.equal(availableSetupStatus.body.data.registrationAvailable, true);
+  adminEmail = successfulRegistrations[0].body.data.user.email;
+  adminName = successfulRegistrations[0].body.data.user.name;
+  assert.equal(JSON.stringify(successfulRegistrations[0].body).includes('a-long-test-password'), false);
+  assert.equal(await mongoose.model('User').countDocuments({}), 1);
 
-  const secondRegistration = await request(app).post('/api/auth/register')
+  const unavailableSetupStatus = await request(app).get('/api/auth/setup-status');
+  assert.equal(unavailableSetupStatus.body.data.registrationAvailable, false);
+
+  const subsequentRegistration = await request(app).post('/api/auth/register')
     .set('x-admin-setup-key', process.env.ADMIN_SETUP_KEY)
     .send({ name: 'Another Admin', email: 'other@example.edu', password: 'another-long-password' });
-  assert.equal(secondRegistration.status, 201);
-  assert.equal(secondRegistration.body.data.user.email, 'other@example.edu');
-
-  const duplicateRegistration = await request(app).post('/api/auth/register')
-    .set('x-admin-setup-key', process.env.ADMIN_SETUP_KEY)
-    .send({ name: 'Duplicate Admin', email: 'other@example.edu', password: 'another-long-password' });
-  assert.equal(duplicateRegistration.status, 409);
+  assert.equal(subsequentRegistration.status, 403);
 });
 
 test('handles login errors and returns the authenticated administrator', async () => {
   const invalidLogin = await request(app).post('/api/auth/login')
-    .send({ email: 'admin@example.edu', password: 'incorrect-password' });
+    .send({ email: adminEmail, password: 'incorrect-password' });
   assert.equal(invalidLogin.status, 401);
 
   const login = await client.post('/api/auth/login')
-    .send({ email: 'admin@example.edu', password: 'a-long-test-password' });
+    .send({ email: adminEmail, password: 'a-long-test-password' });
   assert.equal(login.status, 200);
   assert.ok(login.headers['set-cookie'].some((cookie) => cookie.startsWith('sms_token=')));
 
   const me = await client.get('/api/auth/me');
   assert.equal(me.status, 200);
-  assert.equal(me.body.data.user.name, 'Campus Admin');
+  assert.equal(me.body.data.user.name, adminName);
 });
 
 test('creates courses and enforces unique codes and safe deletion', async () => {

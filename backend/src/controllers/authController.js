@@ -22,14 +22,31 @@ export async function register(req, res) {
   if (req.get('x-admin-setup-key') !== process.env.ADMIN_SETUP_KEY) {
     throw new HttpError(403, 'A valid administrator registration key is required.');
   }
+  await User.createIndexes();
+  if (await User.exists({})) {
+    throw new HttpError(403, 'Administrator registration is no longer available.');
+  }
   const input = validateRegistration(req.body);
-  const user = await User.create({ ...input, password: await bcrypt.hash(input.password, 12) });
+  let user;
+  try {
+    user = await User.create({
+      ...input,
+      password: await bcrypt.hash(input.password, 12),
+      bootstrapAdmin: true
+    });
+  } catch (error) {
+    if (error.code === 11000 && error.keyPattern?.bootstrapAdmin) {
+      throw new HttpError(403, 'Administrator registration is no longer available.');
+    }
+    throw error;
+  }
   setSessionCookie(res, user);
   res.status(201).json({ success: true, message: 'Administrator account created.', data: { user: { id: user.id, name: user.name, email: user.email } } });
 }
 
-export function setupStatus(req, res) {
-  const registrationAvailable = Boolean(process.env.ADMIN_SETUP_KEY);
+export async function setupStatus(req, res) {
+  const adminExists = await User.exists({});
+  const registrationAvailable = Boolean(process.env.ADMIN_SETUP_KEY) && !adminExists;
   res.json({ success: true, data: { registrationAvailable } });
 }
 
