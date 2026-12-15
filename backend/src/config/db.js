@@ -7,6 +7,7 @@ export async function connectDatabase(uri = process.env.MONGODB_URI) {
   }
 
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+  
   await User.createCollection();
   const indexes = await User.collection.indexes();
   const obsoleteRoleIndex = indexes.find((index) =>
