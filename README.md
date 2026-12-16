@@ -1,379 +1,408 @@
 # Campusly – Student Management System
 
-## 1. Project Overview
+Campusly is a full-stack Student Management System developed using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)**. It provides administrators with a centralized platform to manage student records, maintain academic courses, track student enrollment, and view real-time statistics through a modern web interface.
 
-**Campusly** is a full-stack Student Management System developed using the MERN Stack (MongoDB, Express.js, React.js, and Node.js).
+The application replaces manual spreadsheets and disconnected records with a secure, validated, and responsive management system.
 
-The application provides a centralized platform for administrators to manage student information, maintain course records, monitor student enrollment, and view important academic statistics through an interactive dashboard.
+---
 
-It simplifies student administration by providing secure authentication, efficient record management, search functionality, and real-time enrollment statistics.
+## 1. Features and Functionality
 
-## 2. Problem Statement
-
-Managing student information and course records manually can be time-consuming and difficult to maintain. Educational institutions often use spreadsheets or disconnected systems to manage student details and course information.
-
-Campusly addresses this problem by providing a centralized web-based application where administrators can securely manage student records, maintain courses, and monitor enrollment information efficiently.
-
-## 3. Project Objectives
-
-- Develop a centralized student management platform.
-- Implement secure administrator authentication.
-- Perform CRUD operations on student records.
-- Manage course information efficiently.
-- Provide search, filtering, and pagination.
-- Display enrollment statistics through an interactive dashboard.
-- Maintain data consistency and security through backend validation.
-
-## 4. Features and Functionality
-
-### A. Admin Authentication
-- Secure administrator registration and login.
-- One-time administrator registration using a private setup key.
-- Password encryption using bcrypt.
+### Admin Authentication
+- Secure administrator sign-in.
+- One-time initial administrator registration protected by a private `ADMIN_SETUP_KEY`.
+- Password hashing using `bcryptjs`.
 - JWT-based authentication.
-- HTTP-only cookie-based session management.
-- Protected application pages and backend APIs.
+- HTTP-only cookie session management.
+- Protected frontend workspace routes and backend REST APIs.
+- Login rate limiting and HTTP security headers.
 - Secure logout functionality.
 
-### B. Dashboard
-- Display total registered students.
-- Display total available courses.
-- Show recently added students.
-- Display course-wise enrollment statistics.
-- Interactive enrollment charts.
+### Dashboard & Workspace Overview
+- Displays total registered students.
+- Displays total available courses.
+- Shows recently added students.
+- Course-wise enrollment statistics.
+- Interactive charts powered by Recharts.
+- Sidebar navigation across Overview, Students, and Courses.
 
-### C. Student Management
-- Add new student records.
-- View all registered students.
-- Update existing student information.
-- Delete student records with confirmation.
-- Search students by relevant details.
-- Filter students based on courses.
-- Pagination for student records.
-- Prevent duplicate student IDs and email addresses.
-- Display associated course information.
+### Student Management
+- Complete CRUD operations:
+  - Add new students.
+  - View student profiles.
+  - Update student details.
+  - Delete student records.
+- Search students by their details.
+- Filter students by course.
+- Pagination support.
+- Prevents duplicate student IDs and email addresses.
+- Links each student to their enrolled course.
 
-### D. Course Management
-- Add new courses.
-- View available courses.
-- Update course details.
-- Delete courses.
-- Manage course information and fees.
-- Prevent deletion of courses that are currently assigned to students.
+### Course Management
+- Complete CRUD operations for academic courses.
+- Manage course name, course code, duration, fees, and description.
+- Browse enrolled students directly from each course card.
+- Edit and delete course records.
+- Prevents deletion of courses that currently have students assigned.
 
-### E. Validation and Error Handling
-- Validate user input.
-- Check duplicate records.
-- Validate MongoDB ObjectIds.
-- Handle invalid requests and missing records.
-- Implement centralized error handling.
-- Provide meaningful JSON error responses.
-- Implement login rate limiting and security headers.
+### Validation, Error Handling & Responsive UI
+- Input validation and duplicate checks.
+- MongoDB ObjectId validation.
+- Centralized JSON error handling.
+- Responsive user interface.
+- Modern navigation, forms, and interactive components.
 
-### F. Responsive User Interface
-- Modern administrator dashboard.
-- Responsive layouts for desktop and mobile.
-- Interactive tables and forms.
-- Search and filtering controls.
-- Dashboard statistics and charts.
+---
 
-## 5. Technologies Used
+## 2. Technologies Used
 
-The project uses the following technologies:
-
-### Frontend Technologies
+### Frontend
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Structure of web pages |
-| CSS3 | Styling and responsive layouts |
-| JavaScript | Frontend functionality and logic |
-| React.js 18 | Building reusable UI components |
-| Vite | Frontend development and build tool |
-| React Router DOM | Client-side navigation and routing |
-| Axios | Communication with backend APIs |
-| Recharts | Dashboard charts and statistics |
-| Lucide React | Icons and visual elements |
-| Custom CSS | Application styling and responsive design |
+| HTML5 & CSS3 | Page structure, styling, and responsive layouts |
+| JavaScript | Application logic |
+| React.js 18 | Interactive UI components and state management |
+| Vite | Frontend development server and bundler |
+| React Router DOM | Client-side routing and protected views |
+| Axios | HTTP client for backend API requests |
+| Recharts | Interactive dashboard charts |
+| Lucide React | UI icons and visual indicators |
 
-### Backend Technologies
+### Backend & Database
 
 | Technology | Purpose |
 |---|---|
-| Node.js | JavaScript runtime environment |
-| Express.js | Backend framework and REST API development |
-| Mongoose | MongoDB object data modeling |
-| JWT | User authentication |
+| Node.js | JavaScript runtime |
+| Express.js | REST API server |
+| Mongoose | MongoDB schemas, validation, and references |
+| MongoDB | NoSQL database |
+| JWT | Authentication and authorization |
 | bcryptjs | Password hashing |
 | Helmet | HTTP security headers |
-| CORS | Cross-origin request management |
+| CORS | Cross-origin configuration |
+| MongoDB Memory Server | Isolated in-memory database for automated tests |
 
-### Database
-
-| Technology | Purpose |
-|---|---|
-| MongoDB | NoSQL database for storing application data |
-| MongoDB Memory Server | Isolated database environment for automated tests |
-
-### Testing and Development Tools
+### Development & Testing Tools
 
 | Tool | Purpose |
 |---|---|
-| VS Code | Application development |
-| Git | Version control |
-| GitHub | Source code hosting |
-| Postman | REST API testing |
+| Visual Studio Code | Code editor |
+| Git & GitHub | Version control and source hosting |
+| Postman | Manual REST API testing |
 | Node.js Test Runner | Automated backend testing |
 | Supertest | API integration testing |
-| GitHub Copilot | AI-assisted development |
-| Code0 | AI-assisted repository analysis, development planning and debugging |
+| GitHub Copilot | AI-assisted coding |
+| Code0 by Frigga Cloud Lab | AI-assisted repository navigation, planning, debugging, and code improvements |
 
-## 6. Application Architecture
+---
 
-The application follows a modular client-server architecture.
+## 3. Application Architecture
 
-**Frontend:** React.js handles the user interface, navigation, forms, authentication state, and communication with backend APIs.
+Campusly follows a modular client-server architecture.
 
-**Backend:** Node.js and Express.js handle incoming HTTP requests, business logic, authentication, validation, and API responses.
+### Frontend (`frontend/`)
+- React single-page application.
+- Handles navigation, forms, authentication state, and UI rendering.
+- Communicates with the backend using Axios over HTTP.
 
-**Database:** MongoDB stores administrator accounts, student records, and course information. Mongoose manages database schemas, relationships, and queries.
+### Backend (`backend/`)
+- Express REST API.
+- Manages authentication, request validation, business logic, and error handling.
+- Handles Mongoose database queries for Users, Students, and Courses.
 
-### Application Workflow
+### Database (MongoDB)
+Stores:
+- Administrator accounts.
+- Student profiles with course references.
+- Academic course records.
 
-1. The administrator logs into the application.
-2. React sends authentication requests to the Express backend.
-3. The backend verifies credentials and generates a JWT.
-4. The JWT is stored in an HTTP-only cookie.
-5. The administrator accesses protected dashboard features.
-6. React communicates with backend REST APIs through Axios.
-7. Express processes requests and interacts with MongoDB using Mongoose.
-8. The backend returns JSON responses to the frontend.
-9. React updates the interface with the latest information.
+### Request & Authentication Workflow
 
-## 7. Project Folder Structure
+1. The administrator submits login credentials or initial setup registration through the React interface.
+2. Express validates credentials or the private setup key.
+3. Passwords are securely hashed and verified using bcryptjs.
+4. The server generates a JWT stored in an HTTP-only cookie.
+5. React accesses protected workspace pages.
+6. Axios communicates with protected REST API endpoints.
+7. Express and Mongoose validate requests, enforce business rules, and query MongoDB.
+8. JSON responses update the frontend interface.
 
-```text
-Campusly/
-│
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   └── validators/
-│   │
-│   ├── tests/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
-├── frontend/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   └── styles/
-│   │
-│   ├── .env.example
-│   └── package.json
-│
-├── docs/
-│   ├── API_DOCUMENTATION.md
-│   ├── TESTING.md
-│   └── CODE0_USAGE.md
-│
-├── screenshots/
-├── .gitignore
-├── package.json
-└── README.md
-```
+### Main API Endpoints
 
-## 8. Database Design
+| Endpoint | Purpose |
+|---|---|
+| `/api/auth/me` | Get authenticated administrator details |
+| `/api/dashboard/stats` | Retrieve dashboard statistics |
+| `/api/students` | Manage student records |
+| `/api/courses` | Manage academic courses |
 
-The application uses three main MongoDB collections:
+---
 
-**Users**
-- Name
-- Email
-- Password
-- Role
-
-**Students**
-- Student ID
-- Name
-- Email
-- Phone
-- Gender
-- Date of Birth
-- Address
-- Course Reference
-- Admission Date
-
-**Courses**
-- Course Name
-- Course Code
-- Description
-- Duration
-- Fees
-
-Mongoose schemas provide data validation, unique constraints, and relationships between students and courses.
-
-## 9. REST API Endpoints
-
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| POST | /api/auth/register | Register administrator |
-| POST | /api/auth/login | Administrator login |
-| POST | /api/auth/logout | Logout administrator |
-| GET | /api/auth/me | Get current administrator |
-| GET | /api/students | Retrieve student records |
-| POST | /api/students | Add a new student |
-| GET | /api/students/:id | Retrieve student details |
-| PUT | /api/students/:id | Update student details |
-| DELETE | /api/students/:id | Delete student |
-| GET | /api/courses | Retrieve courses |
-| POST | /api/courses | Add a course |
-| PUT | /api/courses/:id | Update course |
-| DELETE | /api/courses/:id | Delete course |
-| GET | /api/dashboard/stats | Retrieve dashboard statistics |
-| GET | /api/health | Check backend availability |
-
-## 10. Installation and Setup
+## 4. Project Setup and Installation
 
 ### Prerequisites
+
+Make sure the following tools are installed:
 
 - Node.js 20.19 or newer.
 - npm.
 - MongoDB Community Server or MongoDB Atlas.
 - Visual Studio Code.
+- Git.
 
 ### Step 1: Clone the Repository
 
+Open your terminal and execute:
+
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
 cd Campusly
 ```
 
-### Step 2: Install Dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Step 3: Configure Backend Environment
+### Step 2: Configure Backend Environment
 
-Create a `.env` file inside the backend directory using `.env.example` as a reference.
+Create a `.env` file inside the `backend` directory.
 
-Configure:
+Use `backend/.env.example` as a template.
+
+Add the following configuration:
 
 ```env
 NODE_ENV=development
 PORT=5000
+
 MONGODB_URI=mongodb://127.0.0.1:27017/student_management
+
 JWT_SECRET=YOUR_SECURE_RANDOM_SECRET
 JWT_EXPIRES_IN=1d
+
 ADMIN_SETUP_KEY=YOUR_PRIVATE_SETUP_KEY
+
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-Never publish actual credentials or secret keys.
+**Important:** Never commit real environment variables, database credentials, JWT secrets, or setup keys to GitHub.
 
-### Step 4: Configure Frontend Environment
+### Step 3: Configure Frontend Environment
 
-Create a `.env` file inside the frontend directory if a custom API URL is required.
+If you need to override the default API URL, create a `.env` file inside the `frontend` directory.
+
+For direct Express backend communication:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-### Step 5: Start MongoDB
+If your project uses the Vite development proxy, follow the existing frontend configuration instead.
 
-Ensure that your local MongoDB server is running or configure a valid MongoDB Atlas connection.
+### Step 4: Start MongoDB
 
-### Step 6: Run the Backend
+Make sure your MongoDB server is running.
 
-Open a terminal in the project root:
+You can use either:
+- Local MongoDB Community Server.
+- MongoDB Atlas cloud database.
+
+For MongoDB Atlas, configure the correct connection string in `backend/.env` and allow your deployment server's IP address in the Atlas network access settings.
+
+---
+
+## 5. Instructions to Run the Application
+
+### Start the Backend Server
+
+From the project root directory, open a terminal and execute:
 
 ```bash
 npm run dev:backend
 ```
 
-### Step 7: Run the Frontend
+The backend server will run on the configured port (default: `5000`).
 
-Open another terminal:
+### Start the Frontend Server
+
+Open a second terminal from the project root directory and execute:
 
 ```bash
 npm run dev:frontend
 ```
 
-### Step 8: Open the Application
+The frontend development server will run at:
 
 ```text
 http://localhost:5173
 ```
 
-Use the administrator registration page and the private setup key to initialize the first administrator account.
+Open the application in your browser:
 
-## 11. Testing
+**http://localhost:5173**
 
-The backend application includes automated API integration tests using:
+### Create the First Administrator Account
 
-- Node.js built-in test runner.
-- Supertest.
-- MongoDB Memory Server.
+1. Open the application.
+2. Navigate to the administrator sign-in screen.
+3. Open the administrator registration option.
+4. Enter the `ADMIN_SETUP_KEY` configured in `backend/.env`.
+5. Create the initial administrator account.
+6. Sign in using the registered credentials.
 
-Run backend tests:
+The initial administrator registration is a one-time initialization process for each database.
+
+---
+
+## 6. Testing and Production Build
+
+### Run Automated Backend Tests
+
+Execute the following command from the project root:
 
 ```bash
 npm run test:backend
 ```
 
-Build the frontend:
+The automated backend integration tests cover:
+
+- Authentication.
+- Course CRUD operations.
+- Student CRUD operations.
+- Dashboard statistics.
+- Input validation.
+- API error handling.
+
+**Test Result:** All 8 automated backend integration tests passed.
+
+### Create Production Frontend Build
+
+Execute:
 
 ```bash
 npm run build:frontend
 ```
 
-Major testing scenarios include authentication, protected routes, student CRUD, course CRUD, duplicate prevention, search, pagination, course deletion restrictions, dashboard statistics, and input validation.
+This generates an optimized production build of the frontend application.
 
-Postman can also be used to test REST API endpoints manually.
+---
 
-## 12. Known Limitations
+## 7. Application Screenshots
 
-- All administrators currently have the same access permissions.
-- No role-based access control is implemented.
-- Browser end-to-end testing and deployment smoke testing are not covered by the automated test suite.
-- Course fees currently use USD formatting in the sample interface.
-- Production deployment has not yet been performed or independently verified.
+### 1. Admin Sign-In Screen
+![Admin Sign-In](screenshots/admin_signIn_page.png)
 
-## 13. AI Development Tools
+### 2. Workspace Dashboard
+![Dashboard](screenshots/Dashboard.png)
 
-AI-assisted development tools were used to support application development, code understanding, planning, debugging, and implementation.
+### 3. Add / Edit Course Form
+![Edit Course](screenshots/Edit_Course.png)
 
-**GitHub Copilot:** Used for AI-assisted code generation, implementation suggestions, and development support.
+### 4. Courses Catalog View
+![Course Catalog](screenshots/Course_Catalog_view.png)
 
-**Code0:** Used for repository understanding, development planning, and selected coding or debugging activities.
+### 5. Add Student Form
+![Add Student](screenshots/Add_student_form.png)
 
-Specific Code0 activities and independently verified outcomes are documented in `docs/CODE0_USAGE.md`.
+### 6. Student Profile & Enrollment
+![Student Profile](screenshots/student_profile_and_enrollment.png)
 
-Only verified activities should be reported in the final assessment submission.
+### 7. Automated Backend Test Results
+![Backend Tests](screenshots/Automated_backend_test_result.png)
+---
 
-## 14. Future Enhancements
+## 8. AI Development Experience – Code0 by Frigga Cloud Lab
 
+I used **Code0 by Frigga Cloud Lab** during the development of Campusly to improve my development workflow and understand the project architecture.
+
+Code0 helped me:
+- Inspect the project structure and understand the relationship between frontend and backend modules.
+- Understand how React pages, Express routes, middleware, and Mongoose schemas work together.
+- Plan application features and implement targeted improvements.
+- Debug issues across backend controllers, validators, and frontend views.
+- Understand the one-time administrator setup key (`ADMIN_SETUP_KEY`) implementation.
+- Review authentication workflows and protected routes.
+
+Every AI-assisted suggestion and code change was manually reviewed and verified by running the application and executing the automated backend tests.
+
+### My Approach to Using Code0
+
+I treated Code0 as a collaborative engineering assistant rather than a blind code generator.
+
+I provided clear and specific prompts, reviewed code changes before accepting them, and verified the application through UI testing and automated test execution.
+
+---
+
+## 9. Specific Tasks Where I Used Code0
+
+### 1. Admin Setup Key Design & Onboarding Fix
+Used AI guidance to structure the one-time `ADMIN_SETUP_KEY` registration workflow and implemented fixes using Code0 to ensure secure initial administrator onboarding without leaving public registration open.
+
+### 2. Cross-File Debugging & Code Fixes
+Used Code0 to trace issues across backend controllers, validators, and frontend views and apply targeted fixes.
+
+### 3. Authentication & Protected Route Verification
+Reviewed how authentication endpoints, JWT/HTTP-only cookie sessions, and protected workspace routes interact between frontend and backend.
+
+### 4. Student & Course CRUD Validation Rules
+Reviewed input validation, duplicate prevention for student IDs and email addresses, and course deletion protection when students are enrolled.
+
+### 5. Automated Test & Build Verification
+Used Code0 context while verifying the 8 backend integration test scenarios covering authentication, course CRUD, student CRUD, dashboard statistics, and input validation.
+
+---
+
+## 10. Project Highlights
+
+- Full-stack MERN application.
+- Secure administrator authentication.
+- Complete Student and Course CRUD functionality.
+- Real-time dashboard statistics and enrollment charts.
+- Search, filtering, and pagination.
+- MongoDB data validation and relationship management.
+- Responsive React interface.
+- Automated backend integration testing.
+- AI-assisted development using Code0 by Frigga Cloud Lab.
+
+---
+
+## 11. Future Enhancements
+
+Potential improvements for future versions include:
+
+- Student login and individual student dashboards.
+- Role-based access control for multiple administrators.
 - Student attendance management.
-- Student profile photo upload.
-- Role-based access control.
-- Student performance and examination management.
-- Export student records to Excel and PDF.
+- Examination and result management.
+- Fee payment tracking.
+- PDF report generation and data export.
 - Email notifications.
-- Advanced reporting and analytics.
+- Advanced analytics and reporting.
 
-## 15. Conclusion
+---
 
-Campusly provides a centralized and efficient solution for managing student records and course information. By combining React.js, Node.js, Express.js, and MongoDB, the application demonstrates full-stack development concepts, REST API integration, database management, authentication, validation, and responsive user interface development.
+## 12. Author
+
+**Adarsh Ankit**
+
+MCA Post Graduate | Full Stack Developer
+
+**Technologies:** JavaScript, React.js, Node.js, Express.js, MongoDB, SQL
+
+**GitHub:** [Adarsh-hub-max](https://github.com/Adarsh-hub-max)
+
+---
+
+## Conclusion
+
+Campusly demonstrates the development of a complete full-stack Student Management System using modern web technologies. It combines secure authentication, student and course management, dashboard analytics, database validation, and automated testing into a single application.
+
+The project also provided practical experience in REST API development, frontend-backend integration, database management, debugging, software testing, and AI-assisted software development.
